@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Plus+Jakarta+Sans:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ElectWatch — Prussian Blue civic theme */
+    --background: 0.97 0.006 245;
+    --foreground: 0.16 0.025 255;
+    --card: 1 0 0;
+    --card-foreground: 0.16 0.025 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.16 0.025 255;
+    --primary: 0.33 0.13 258;
+    --primary-foreground: 0.97 0.005 60;
+    --secondary: 0.93 0.008 245;
+    --secondary-foreground: 0.25 0.025 255;
+    --muted: 0.94 0.006 245;
+    --muted-foreground: 0.50 0.018 255;
+    --accent: 0.70 0.15 68;
+    --accent-foreground: 0.12 0.02 255;
+    --destructive: 0.52 0.22 25;
+    --destructive-foreground: 0.97 0.005 60;
+    --border: 0.88 0.010 245;
+    --input: 0.88 0.010 245;
+    --ring: 0.33 0.13 258;
+
+    /* Extended tokens */
+    --success: 0.54 0.18 148;
+    --success-foreground: 0.97 0.005 100;
+    --warning: 0.68 0.17 68;
+    --warning-foreground: 0.12 0.02 60;
+
+    --chart-1: 0.33 0.13 258;
+    --chart-2: 0.54 0.18 148;
+    --chart-3: 0.68 0.17 68;
+    --chart-4: 0.52 0.22 25;
+    --chart-5: 0.62 0.15 295;
+
+    --sidebar: 0.15 0.03 258;
+    --sidebar-foreground: 0.90 0.008 245;
+    --sidebar-primary: 0.60 0.13 258;
+    --sidebar-primary-foreground: 0.97 0.005 60;
+    --sidebar-accent: 0.22 0.04 258;
+    --sidebar-accent-foreground: 0.90 0.008 245;
+    --sidebar-border: 0.25 0.03 258;
+    --sidebar-ring: 0.60 0.13 258;
+  }
+
+  .dark {
+    --background: 0.12 0.015 255;
+    --foreground: 0.93 0.008 245;
+    --card: 0.16 0.018 255;
+    --card-foreground: 0.93 0.008 245;
+    --popover: 0.16 0.018 255;
+    --popover-foreground: 0.93 0.008 245;
+    --primary: 0.60 0.13 258;
+    --primary-foreground: 0.12 0.015 255;
+    --secondary: 0.22 0.025 255;
+    --secondary-foreground: 0.82 0.010 245;
+    --muted: 0.20 0.020 255;
+    --muted-foreground: 0.58 0.018 245;
+    --accent: 0.70 0.15 68;
+    --accent-foreground: 0.12 0.02 255;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.97 0.005 60;
+    --border: 0.28 0.025 255;
+    --input: 0.28 0.025 255;
+    --ring: 0.60 0.13 258;
+    --success: 0.54 0.18 148;
+    --success-foreground: 0.97 0.005 100;
+    --warning: 0.68 0.17 68;
+    --warning-foreground: 0.12 0.02 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+}
+
+/* ── Grid hero background ───────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(oklch(var(--border) / 0.7) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(var(--border) / 0.7) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Fairness score variants ────────────────────────── */
+.fairness-high {
+  background: linear-gradient(135deg, oklch(0.54 0.18 148 / 0.12), oklch(0.54 0.18 148 / 0.04));
+  border-color: oklch(0.54 0.18 148 / 0.4);
+  color: oklch(0.40 0.18 148);
+}
+.fairness-mid {
+  background: linear-gradient(135deg, oklch(0.68 0.17 68 / 0.12), oklch(0.68 0.17 68 / 0.04));
+  border-color: oklch(0.68 0.17 68 / 0.4);
+  color: oklch(0.50 0.17 68);
+}
+.fairness-low {
+  background: linear-gradient(135deg, oklch(0.52 0.22 25 / 0.12), oklch(0.52 0.22 25 / 0.04));
+  border-color: oklch(0.52 0.22 25 / 0.4);
+  color: oklch(0.42 0.22 25);
+}
+
+/* ── Face scan animation ────────────────────────────── */
+@keyframes face-scan {
+  0%   { top: 0%; opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.54 0.18 148) 20%,
+    oklch(0.72 0.22 148) 50%,
+    oklch(0.54 0.18 148) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px 3px oklch(0.54 0.18 148 / 0.6);
+  animation: face-scan 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes face-scan-glow {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.85; }
+}
+
+.scan-overlay-glow {
+  animation: face-scan-glow 1.8s ease-in-out infinite;
+}
